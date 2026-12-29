@@ -5,18 +5,19 @@
   "subtask": "Property calculation or prediction",
   "ml_task": "regression",
   "status": "extracted",
-  "caveat": "The labels are quantum-chemical calculations, not measurements. The model averages 3 fine-tuned GROVER folds, each trained on its own ~80% split of this table; the splits were not recorded.",
+  "caveat": "The model averages three networks, each trained on 5,464 of the 6,830 molecules of the source table. The file has the 6,419 that trained at least one; 411 trained none.",
   "licence_note": "Licence values are copied from the October record and are under review.",
   "label_origin": "computed",
   "negatives": "none",
-  "training_subset": "superset",
+  "training_subset": "train_split",
+  "n_trained": 6419,
   "data_match": "exact",
   "endpoints": [
     {
       "name": "u0_atom",
       "status": "extracted",
       "file": "data/u0_atom.csv",
-      "n_rows": 6830,
+      "n_rows": 6419,
       "label_type": "continuous",
       "label_rule": "atomisation energy, kcal/mol",
       "n_excluded": 0,
@@ -26,8 +27,9 @@
       "source_key": "column u0_atom",
       "data_license": "NOASSERTION",
       "data_license_basis": "unrecorded",
-      "evidence": "predict.py averages fold_0/1/2 (ensemble_size 3); GROVER's recipe uses --num_folds 3 with 80/10/10 splits; same case as eos481p and eos5smc; QM7 is computed (DFT)",
-      "note": "atomization energy; MoleculeNet via the GROVER finetuning mirror, which is not this model's own repo - the benchmark is identical, the provenance is the mirror"
+      "evidence": "The training rows were rebuilt with the GROVER recipe (scaffold split 80/10/10, seeds 0, 1 and 2): https://github.com/tencent-ailab/grover/blob/afcf06bc30f3af93b8e4a74be7069d88c675b3f4/README.md. The mean and standard deviation of the training labels, saved in each checkpoint, equal those of the rebuilt splits.",
+      "note": "atomization energy; MoleculeNet via the table in the GROVER repository. The table has 6,830 of the 6,834 rows of MoleculeNet.",
+      "confidence": "high"
     }
   ],
   "libraries": [
